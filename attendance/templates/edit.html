@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update</title>
+</head>
+<style>
+    /* Global Reset */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f0f2f5;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    /* Form container */
+    form {
+        background-color: #ffffff;
+        padding: 20px;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px grey;
+        max-width: 500px;
+        width: 100%;
+        transition: box-shadow 0.3s ease-in-out;
+        box-shadow: 0 12px 40px black;
+        margin-top: 50px;
+
+    }
+
+    form h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 1.5rem;
+        color: #333333;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 2px;
+        margin-top: 18px;
+        color: #444;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    input,
+    select {
+        width: 100%;
+        padding: 10px;
+        border: 1.5px solid #ccc;
+        border-radius: 9px;
+        background-color: #fdfdfd;
+    }
+
+    button {
+        margin-top: 28px;
+        width: 90%;
+        padding: 14px;
+        background-color: green;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s;
+    }
+
+    button:hover {
+        background-color: blue;
+    }
+</style>
+
+<body>
+    <form action="/edit/{{edit_info.student_id}}/" method="post">
+        {% csrf_token %}
+        <h2>Edit student information</h2>
+        <div>
+            <label for="name">Name</label><br>
+            <input type="text" name="name" value="{{ edit_info.name }}" required>
+        </div>
+        <div>
+            <label for="id">Student ID</label><br>
+            <input type="text" name="student_id" value="{{ edit_info.student_id }}" required>
+        </div><br>
+        <div>
+            <label for="status">Status</label><br>
+            <select name="status">
+                <option value="True" {% if edit_info.status %}selected{% endif %}>Present</option>
+                <option value="False" {% if not edit_info.status %}selected{% endif %}>Absent</option>
+            </select>
+        </div>
+        <div>
+            <label for="date">Date</label><br>
+            <input type="date" name="date" value="{{ edit_info.date }}" required>
+        </div>
+
+        <button type="submit">Edit</button><br><br>
+    </form>
+</body>
+
+</html>
